@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos4e40",
+  "slug": "chemprop-antibiotic",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "partial",
+  "caveat": "The shipped model was retrained on 2,949 molecules (238 active), a file the authors did not publish, not on the 2,335 of the first screen. The stored file is a reconstruction of 2,797 (173 active) from the paper's supplements; 152 rows, 65 of them active, are missing.",
+  "licence_note": "Stokes et al. measured the data and published it as supplementary tables of the Cell article (also an NIH author manuscript, PMC8349178). No licence for the data was found. The structures come from the MicroSource screening collection, the Broad Drug Repurposing Hub and the WuXi anti-tuberculosis library.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "public_only",
+  "n_trained": 2949,
+  "data_match": "close",
+  "endpoints": [
+    {
+      "name": "inhibition_50um",
+      "status": "extracted",
+      "file": "data/inhibition_50um.csv",
+      "n_rows": 2797,
+      "n_positives": 173,
+      "label_type": "binarised",
+      "label_rule": "growth inhibition of E. coli BW25113 at 50 uM: active if mean endpoint OD600 < 0.2 (80% inhibition)",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867420301021-mmc1.xlsx",
+      "source_key": "mmc1.xlsx sheet S1B (2,335 rows), then the 162 rows of mmc2.xlsx sheet S2B with a measured Mean_Inhibition, then mmc5.xlsx sheet S5 (300 rows)",
+      "dataset_url": "https://doi.org/10.1016/j.cell.2020.01.021",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "confidence": "high",
+      "evidence": "Settings in the 20 shipped checkpoints: data_path 0405_inhibition_dedup_binary.csv, split 0.9/0.1/0, seeds 0 to 19, train_data_size 2654. The authors' training log, as copied in https://github.com/jessica55wu/6047_antibiotic_generation/blob/fa27d876b694f9c4c6dcc8249a81d09d3ee8689f/test_checkpoints_reg/verbose.log, gives 2,949 molecules and 8.07% actives; its validation AUC equals the one in the shipped event files (folds 0, 1, 7 and 19 checked). Paper: the retraining phase added the tested Repurposing Hub and WuXi molecules.",
+      "note": "The model averages 20 networks, each trained on a different random 90% (2,654) of the 2,949 molecules with 10% for validation and no test set. The paper gives the retraining set as 2,911 unique molecules with 232 actives. The file joins https://ars.els-cdn.com/content/image/1-s2.0-S0092867420301021-mmc1.xlsx (first screen, 120 actives), https://ars.els-cdn.com/content/image/1-s2.0-S0092867420301021-mmc2.xlsx (Repurposing Hub molecules, 53 actives) and https://ars.els-cdn.com/content/image/1-s2.0-S0092867420301021-mmc5.xlsx (WuXi molecules, no actives); the first screen has the authors' labels; the supplements give only the measured OD600 for the other 462 rows, so their labels were set by Ersilia in December 2026 with the authors' cut (no value lies between 0.187 and 0.29). That these rows are inside the authors' file is inferred from the paper. The 23 ZINC15 molecules tested afterwards are not training data. One input of the networks is 200 RDKit descriptors, scaled with curves that the descriptastorus package fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
